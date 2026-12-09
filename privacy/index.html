@@ -21,9 +21,9 @@
 <body>
 <main>
 <h1>Kepler Privacy Policy</h1>
-<p class="updated">Last updated December 8, 2026</p>
+<p class="updated">Last updated December 9, 2026</p>
 <h2>Summary</h2>
-<p>Kepler keeps your financial data on your own computer, and its developer never receives it. Kepler is a Windows desktop app. A Kepler account is optional: it holds your sign-in and keys that only you can open, not your financial records. Your data leaves your computer only when you connect a bank through Plaid, when you choose to use the optional AI features, or when you copy a backup somewhere yourself.</p>
+<p>Kepler is a Windows desktop app provided by Kepler Software LLC ("we"). It keeps your financial data on your own computer. A Kepler account is optional: it holds your sign-in and keys that only you can open, not your financial records. When you connect a bank, Kepler's server receives your bank data from Plaid and passes it on encrypted, so only your Kepler can read it. Otherwise your data leaves your computer only when you choose to use the optional AI features, or when you copy a backup somewhere yourself.</p>
 <p>Kepler does not sell, rent or share your data, show ads, or use tracking or analytics.</p>
 
 <h2>What Kepler stores</h2>
@@ -32,7 +32,7 @@
   <thead><tr><th>Source</th><th>What Kepler stores</th></tr></thead>
   <tbody>
     <tr><td>You</td><td>Entities, accounts, holdings, budgets, forecasts, notes, and the documents you add</td></tr>
-    <tr><td>Your bank, through Plaid (if you connect one)</td><td>Account names, last 4 digits, types and balances; up to 24 months of transactions; investment holdings; loan details</td></tr>
+    <tr><td>Your bank, through Plaid and Kepler's server (if you connect one)</td><td>Account names, last 4 digits, types and balances; up to 24 months of transactions; investment holdings; loan details</td></tr>
     <tr><td>Kepler itself</td><td>Your sign-in settings, a history of changes you make (audit log), and backups you create</td></tr>
   </tbody>
 </table>
@@ -48,12 +48,19 @@
   <li>The computers signed in to your account: the name you gave them, the system, the Kepler version and when they were last used.</li>
   <li>A record of security events (for example a sign-in, a failed sign-in or a password change), with the time, the Kepler version and, when available, the country. Kept for one year.</li>
   <li>How much Kepler AI you used each month (counts of tokens and their cost), not what you asked.</li>
+  <li>Your bank connections, if you connect a bank (see "Connecting a bank with Plaid").</li>
 </ul>
 <p>Kepler sends you email only about your account: sign-in and recovery codes, and notices such as a password change. The server's logs record which kind of request was made, when, and whether it worked; they never contain your questions, documents or financial data. If you forget your password and lose your recovery key, Kepler can't recover your keys: that is what keeps them private.</p>
 
 <h2>Connecting a bank with Plaid</h2>
-<p>Kepler uses Plaid Inc. to connect to your bank, only when you ask it to and only after you agree in Plaid's own window. When you choose "Connect account," Plaid Link opens, shows you what will be shared, and asks for your consent before you sign in to your bank.</p>
-<p>Plaid then sends your account data directly to Kepler on your computer. Plaid's handling of your data is covered by the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener noreferrer">Plaid End User Privacy Policy</a>. You can disconnect a bank in Kepler at any time; Kepler then tells Plaid to revoke its access. You can also manage connections at <a href="https://my.plaid.com" target="_blank" rel="noopener noreferrer">my.plaid.com</a>.</p>
+<p>Kepler uses Plaid Inc. to connect to your bank, only when you ask it to and only after you agree in Plaid's own window. Connecting a bank needs a Kepler account. When you choose "Connect account," Plaid Link opens, shows you what will be shared, and asks for your consent before you sign in to your bank.</p>
+<p>Plaid then sends your account data to Kepler's server, which keeps your bank up to date even while your computer is off:</p>
+<ul>
+  <li>It keeps Plaid's access token for each bank you connect, encrypted, so it can ask Plaid for new data. The token never leaves the server, not even to your computer.</li>
+  <li>It encrypts what Plaid sends with a key that only your vault has, and holds it until Kepler on your computer collects it, at most 30 days. It doesn't keep a readable copy or log your bank data, and it doesn't store your bank's name.</li>
+  <li>It keeps a record of each connection: when it was made, which kinds of data it covers, when it last synced, and whether the bank needs you to sign in again. It emails you when a bank is connected or disconnected, or needs you to sign in again; those emails don't name the bank.</li>
+</ul>
+<p>Plaid's handling of your data is covered by the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener noreferrer">Plaid End User Privacy Policy</a>. You can disconnect a bank in Kepler at any time; Kepler then tells Plaid to revoke its access. You can also manage connections at <a href="https://my.plaid.com" target="_blank" rel="noopener noreferrer">my.plaid.com</a>.</p>
 
 <h2>Optional AI features</h2>
 <p>Kepler's AI features are off until you turn them on, and they send data to Anthropic only when you use them. Nothing is sent in the background.</p>
@@ -67,8 +74,9 @@
 
 <h2>How your data is protected</h2>
 <ul>
-  <li>The whole vault database is encrypted on disk with AES-256 (SQLCipher). Bank access tokens and account numbers are encrypted a second time with AES-256-GCM.</li>
-  <li>The encryption key is protected by Windows and tied to your Windows account.</li>
+  <li>The whole vault database is encrypted on disk with AES-256 (SQLCipher). Account numbers are encrypted a second time with AES-256-GCM.</li>
+  <li>Plaid access tokens are kept only on Kepler's server, encrypted with AES-256-GCM under a key kept apart from its database. Bank data waiting for your computer is encrypted to your vault's own key, which the server doesn't have.</li>
+  <li>Your vault's encryption key is protected by Windows and tied to your Windows account.</li>
   <li>Everything Kepler sends to Plaid, Anthropic or Kepler's server travels over TLS 1.2 or better.</li>
   <li>Your Kepler account needs two-step sign-in. Kepler's server stores sign-in tokens only in a form that can check them, and signing out ends them at once.</li>
   <li>Kepler is unlocked with your password plus a code from an authenticator app (two-step sign-in), or with a passkey such as Windows Hello. Connecting a bank requires two-step sign-in and a passkey confirmation.</li>
@@ -78,18 +86,18 @@
 <h2>Keeping and deleting your data</h2>
 <p>Your data stays until you delete it, and you can delete any of it yourself at any time.</p>
 <ul>
-  <li><strong>Disconnect a bank:</strong> Settings → Bank sync. Plaid's access is revoked. The history already downloaded stays until you delete it.</li>
+  <li><strong>Disconnect a bank:</strong> Settings → Bank sync. Kepler's server deletes the access token and any data still waiting, and Plaid's access is revoked. The history already on your computer stays until you delete it. Deleting your Kepler account disconnects every bank the same way.</li>
   <li><strong>Delete accounts or transactions:</strong> from the account's page in Kepler.</li>
   <li><strong>Delete your Kepler account:</strong> Settings → Kepler account → Delete account. You have 7 days to change your mind by signing in; after that, everything Kepler's server holds about you is removed for good. Your vault on your computer isn't touched.</li>
   <li><strong>Delete everything:</strong> delete your Kepler account if you have one, uninstall Kepler, and delete your vault folder and any backups you made.</li>
 </ul>
-<p>Kepler's developer holds none of your financial data, so you already have access to, a copy of, and control over all of it in Kepler. For your Kepler account, Settings shows what the server holds and lets you change or delete it. Depending on where you live, you may have rights such as access, correction and deletion; for anything you can't do in Kepler, contact us below.</p>
+<p>Your financial records are kept on your computer, not by us, so you already have access to, a copy of, and control over all of them in Kepler. Kepler's server holds only what this policy describes: your account, your bank connections, and bank data waiting for your computer, which it can't read. For your Kepler account, Settings shows what the server holds and lets you change or delete it. Depending on where you live, you may have rights such as access, correction and deletion; for anything you can't do in Kepler, contact us below.</p>
 
 <h2>Who else handles data</h2>
 <ul>
   <li><strong>Render</strong> hosts Kepler's server and its database, in the United States.</li>
   <li><strong>Anthropic</strong> provides the AI, only when you use it.</li>
-  <li><strong>Plaid</strong> connects your bank, only when you ask it to.</li>
+  <li><strong>Plaid</strong> connects your bank, only when you ask it to, and exchanges data with Kepler's server.</li>
   <li>An email delivery service sends account emails (codes and notices).</li>
 </ul>
 <p>Each gets only what its part needs, and handles it under its own terms.</p>
@@ -98,7 +106,7 @@
 <ul>
   <li><strong>Children:</strong> Kepler is not meant for anyone under 18.</li>
   <li><strong>Changes:</strong> if this policy changes, the new version will be posted here with a new date, and Kepler will show a notice on its next update.</li>
-  <li><strong>Contact:</strong> questions about privacy go to Patricio Valdes Joffroy, <a href="mailto:privacy@keplerportfolio.com">privacy@keplerportfolio.com</a>.</li>
+  <li><strong>Contact:</strong> questions about privacy go to Kepler Software LLC, <a href="mailto:privacy@keplerportfolio.com">privacy@keplerportfolio.com</a>.</li>
 </ul>
 <footer>Kepler is a desktop app for managing personal and business finances.</footer>
 </main>
