@@ -4,111 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kepler Privacy Policy</title>
-<style>
-  body { margin: 0; background: #fff; color: #1b1b1b; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
-  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .updated { color: #666; font-size: 14px; margin: 0 0 32px; }
-  h2 { font-size: 19px; margin: 32px 0 8px; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
-  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; vertical-align: top; }
-  th { background: #f5f3ef; }
-  a { color: #1d4ed8; }
-  li { margin: 4px 0; }
-  footer { margin-top: 48px; color: #888; font-size: 13px; }
-</style>
+<meta name="description" content="How Kepler handles your data: what it stores, where, and who it shares it with.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main>
+<header class="site-header"><div class="in">
+  <a href="/" aria-label="Kepler home"><img src="/img/kepler-logo-light.png" alt="Kepler"></a>
+  <nav>
+    <a href="/#features-s">Product</a>
+    <a href="/security/">Security</a>
+    <a href="/#plans-s">Pricing</a>
+    <a href="mailto:support@keplerportfolio.com">Support</a>
+  </nav>
+</div></header>
+<main class="doc">
+<p class="label">PRIVACY</p>
 <h1>Kepler Privacy Policy</h1>
-<p class="updated">Last updated December 9, 2026</p>
-<h2>Summary</h2>
-<p>Kepler is a Windows desktop app provided by Kepler Software LLC ("we"). It keeps your financial data on your own computer. A Kepler account is optional: it holds your sign-in and keys that only you can open, not your financial records. When you connect a bank, Kepler's server receives your bank data from Plaid and passes it on encrypted, so only your Kepler can read it. Otherwise your data leaves your computer only when you choose to use the optional AI features, or when you copy a backup somewhere yourself.</p>
-<p>Kepler does not sell, rent or share your data, show ads, or use tracking or analytics.</p>
+<p class="updated">Last updated December 10, 2026</p>
 
-<h2>What Kepler stores</h2>
-<p>Kepler stores only what you enter or connect, in an encrypted vault on your computer.</p>
+<h2>Overview</h2>
+<p>Kepler is a Windows desktop app made by Kepler Software LLC ("Kepler," "we," "us"). This policy explains what information Kepler handles, where it's kept, and who else is involved.</p>
+<p>In short, your financial data is stored on your own computer in an encrypted vault. If you create a Kepler account, our server holds your account details and encryption keys that we're unable to unlock. If you connect a bank, your bank data passes through our server encrypted so that only your copy of Kepler can read it. Otherwise, data leaves your computer only when you use the optional AI features or copy a backup somewhere yourself.</p>
+<p>We don't sell, rent or share your data. We don't show ads, and we don't use tracking or analytics.</p>
+
+<h2>Information stored on your computer</h2>
+<p>Everything in Kepler is stored in an encrypted vault on your computer.</p>
 <table>
-  <thead><tr><th>Source</th><th>What Kepler stores</th></tr></thead>
+  <thead><tr><th>Source</th><th>What's stored</th></tr></thead>
   <tbody>
-    <tr><td>You</td><td>Entities, accounts, holdings, budgets, forecasts, notes, and the documents you add</td></tr>
-    <tr><td>Your bank, through Plaid and Kepler's server (if you connect one)</td><td>Account names, last 4 digits, types and balances; up to 24 months of transactions; investment holdings; loan details</td></tr>
-    <tr><td>Kepler itself</td><td>Your sign-in settings, a history of changes you make (audit log), and backups you create</td></tr>
+    <tr><td>What you enter</td><td>Entities, accounts, holdings, budgets, forecasts, notes and documents you add</td></tr>
+    <tr><td>Your bank, through Plaid and our server (if you connect one)</td><td>Account names, last 4 digits, account types and balances; up to 24 months of transactions; investment holdings; loan details</td></tr>
+    <tr><td>Kepler</td><td>Your sign-in settings, an audit log of changes you make, and backups you create</td></tr>
   </tbody>
 </table>
-<p>Kepler does not collect your bank username or password; you enter those only in Plaid's window, and Kepler never sees them.</p>
+<p>We never receive your bank username or password. You type those into Plaid's window, and Kepler never sees them.</p>
 
-<h2>Your Kepler account (optional)</h2>
-<p>You can use Kepler without an account. If you create one in Settings, Kepler's server (Kepler Cloud, hosted by Render in the United States) keeps:</p>
+<h2>Kepler accounts</h2>
+<p>A Kepler account is optional, and the app works without one. If you create an account in Settings, our server (Kepler Cloud, hosted by Render in the United States) stores:</p>
 <ul>
-  <li>Your email address, your plan, and when the account was created.</li>
-  <li>A value derived from your password that lets the server check it. Your password itself never leaves your computer.</li>
-  <li>Your keys, each locked (encrypted) on your computer by your password or your 24-word recovery key before it is sent. Kepler's server can't unlock them, so it can't read your vault.</li>
-  <li>Your two-step sign-in secret (encrypted) and your backup codes (stored only in a form that can check them, not read them).</li>
-  <li>The computers signed in to your account: the name you gave them, the system, the Kepler version and when they were last used.</li>
-  <li>A record of security events (for example a sign-in, a failed sign-in or a password change), with the time, the Kepler version and, when available, the country. Kept for one year.</li>
-  <li>How much Kepler AI you used each month (counts of tokens and their cost), not what you asked.</li>
-  <li>Your bank connections, if you connect a bank (see "Connecting a bank with Plaid").</li>
+  <li>Your email address, your plan and the date you signed up.</li>
+  <li>A verifier derived from your password, used to check your sign-in. Your password itself is never sent to us.</li>
+  <li>Your encryption keys, encrypted on your computer with your password or your 24-word recovery key before they're uploaded. We can't decrypt them, so we can't read your vault.</li>
+  <li>Your two-step sign-in secret (encrypted) and your backup codes (hashed).</li>
+  <li>The computers signed in to your account, with the device name you chose, the operating system, the Kepler version and when each was last used.</li>
+  <li>A security log of events such as sign-ins, failed sign-in attempts and password changes, with the time, the Kepler version and, where available, the country. We keep this log for one year.</li>
+  <li>Your monthly Kepler AI usage (token counts and cost). We don't store what you asked.</li>
+  <li>Your bank connections, if you have any (see "Bank connections" below).</li>
 </ul>
-<p>Kepler sends you email only about your account: sign-in and recovery codes, and notices such as a password change. The server's logs record which kind of request was made, when, and whether it worked; they never contain your questions, documents or financial data. If you forget your password and lose your recovery key, Kepler can't recover your keys: that is what keeps them private.</p>
+<p>We only email you about your account, for example sign-in and recovery codes or a notice that your password changed. Our server logs record the type of request, the time and whether it succeeded. They don't include your questions, documents or financial data.</p>
+<p>Because we never have your keys, we can't recover them if you forget your password and lose your recovery key.</p>
 
-<h2>Connecting a bank with Plaid</h2>
-<p>Kepler uses Plaid Inc. to connect to your bank, only when you ask it to and only after you agree in Plaid's own window. Connecting a bank needs a Kepler account. When you choose "Connect account," Plaid Link opens, shows you what will be shared, and asks for your consent before you sign in to your bank.</p>
-<p>Plaid then sends your account data to Kepler's server, which keeps your bank up to date even while your computer is off:</p>
+<h2>Bank connections</h2>
+<p>We use Plaid Inc. to connect to banks. A bank connection requires a Kepler account and only happens when you start one. When you click "Connect account," Plaid's window opens, shows you what will be shared and asks for your consent before you log in to your bank.</p>
+<p>Plaid sends your account data to our server so Kepler can stay up to date while your computer is off. For each connection, our server:</p>
 <ul>
-  <li>It keeps Plaid's access token for each bank you connect, encrypted, so it can ask Plaid for new data. The token never leaves the server, not even to your computer.</li>
-  <li>It encrypts what Plaid sends with a key that only your vault has, and holds it until Kepler on your computer collects it, at most 30 days. It doesn't keep a readable copy or log your bank data, and it doesn't store your bank's name.</li>
-  <li>It keeps a record of each connection: when it was made, which kinds of data it covers, when it last synced, and whether the bank needs you to sign in again. It emails you when a bank is connected or disconnected, or needs you to sign in again; those emails don't name the bank.</li>
+  <li>Stores Plaid's access token, encrypted, so it can request new data. The token is never sent anywhere else, including to your computer.</li>
+  <li>Encrypts incoming bank data with a key that only your vault has, and holds it until Kepler on your computer collects it, for up to 30 days. It doesn't keep a readable copy, doesn't log bank data and doesn't record which bank you use.</li>
+  <li>Keeps basic records about the connection: when it was created, which types of data it covers, when it last synced and whether your bank needs you to log in again. We email you when a bank is connected, disconnected or needs you to log in again. These emails don't name the bank.</li>
 </ul>
-<p>Plaid's handling of your data is covered by the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener noreferrer">Plaid End User Privacy Policy</a>. You can disconnect a bank in Kepler at any time; Kepler then tells Plaid to revoke its access. You can also manage connections at <a href="https://my.plaid.com" target="_blank" rel="noopener noreferrer">my.plaid.com</a>.</p>
+<p>Plaid's handling of your data is covered by the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener noreferrer">Plaid End User Privacy Policy</a>. You can disconnect a bank in Kepler at any time, which revokes Plaid's access. You can also manage your connections at <a href="https://my.plaid.com" target="_blank" rel="noopener noreferrer">my.plaid.com</a>.</p>
 
-<h2>Optional AI features</h2>
-<p>Kepler's AI features are off until you turn them on, and they send data to Anthropic only when you use them. Nothing is sent in the background.</p>
+<h2>AI features</h2>
+<p>The AI features are off by default. They send data to Anthropic, our AI provider, only when you use them, and nothing is sent in the background.</p>
 <ul>
-  <li><strong>Document reading:</strong> the document you choose (for example a statement, a K-1 or an operating agreement) is sent so the form can be filled in for you to check.</li>
-  <li><strong>The Assistant:</strong> your question, and the figures Kepler looks up on your computer to answer it, are sent.</li>
-  <li><strong>"Describe it" in the forecast:</strong> your sentence, your entity names and the list of recurring patterns Kepler found are sent. Your transactions are not.</li>
+  <li><strong>Document reading</strong> sends the document you select (such as a statement, K-1 or operating agreement) so Kepler can fill in a form for you to review.</li>
+  <li><strong>The Assistant</strong> sends your question along with the figures Kepler looks up on your computer to answer it.</li>
+  <li><strong>"Describe it"</strong> in the forecast sends your description, your entity names and the recurring patterns Kepler found. It doesn't send your transactions.</li>
 </ul>
-<p>With <strong>Kepler AI</strong> (included with a Kepler account), the request goes from your computer through Kepler's server to Anthropic, and the answer comes back the same way. Kepler's server checks your account and your monthly allowance, passes the request on, and counts the tokens used. It does not keep or log what you send or what comes back. If you use your <strong>own Anthropic API key</strong> instead (where Kepler offers it), the request goes straight to Anthropic.</p>
-<p>Anthropic handles this data under its commercial terms and <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>; under those terms, it doesn't use it to train its models. Every send is listed in Kepler's audit log on your computer.</p>
+<p><strong>Kepler AI</strong>, included with a Kepler account, routes each request from your computer through our server to Anthropic and back. Our server checks your account and monthly allowance and counts the tokens used. It doesn't store or log the content of requests or responses. If you use your <strong>own Anthropic API key</strong> instead (where Kepler offers it), requests go directly to Anthropic.</p>
+<p>Anthropic processes this data under its commercial terms and <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. Under those terms, Anthropic doesn't use it to train its models. Every request is recorded in the audit log on your computer.</p>
 
-<h2>How your data is protected</h2>
+<h2>Security</h2>
 <ul>
-  <li>The whole vault database is encrypted on disk with AES-256 (SQLCipher). Account numbers are encrypted a second time with AES-256-GCM.</li>
-  <li>Plaid access tokens are kept only on Kepler's server, encrypted with AES-256-GCM under a key kept apart from its database. Bank data waiting for your computer is encrypted to your vault's own key, which the server doesn't have.</li>
-  <li>Your vault's encryption key is protected by Windows and tied to your Windows account.</li>
-  <li>Everything Kepler sends to Plaid, Anthropic or Kepler's server travels over TLS 1.2 or better.</li>
-  <li>Your Kepler account needs two-step sign-in. Kepler's server stores sign-in tokens only in a form that can check them, and signing out ends them at once.</li>
-  <li>Kepler is unlocked with your password plus a code from an authenticator app (two-step sign-in), or with a passkey such as Windows Hello. Connecting a bank requires two-step sign-in and a passkey confirmation.</li>
+  <li>Your vault is encrypted on disk with AES-256 (SQLCipher), and account numbers are encrypted again with AES-256-GCM.</li>
+  <li>Your vault's encryption key is protected by Windows and tied to your Windows user account.</li>
+  <li>Plaid access tokens are stored only on our server, encrypted with AES-256-GCM using a key kept separate from the database. Bank data waiting to be collected is encrypted with your vault's key, which our server doesn't have.</li>
+  <li>All connections to Plaid, Anthropic and our server use TLS 1.2 or higher.</li>
+  <li>Kepler accounts require two-step sign-in. Session tokens are stored hashed, and signing out ends a session immediately.</li>
+  <li>Kepler is unlocked with your password plus a code from an authenticator app, or with a passkey such as Windows Hello. Connecting a bank requires two-step sign-in and a passkey.</li>
   <li>Backups are encrypted with a passphrase you choose.</li>
 </ul>
 
-<h2>Keeping and deleting your data</h2>
-<p>Your data stays until you delete it, and you can delete any of it yourself at any time.</p>
+<h2>Data retention and deletion</h2>
+<p>We keep your data until you delete it, and you can delete any of it yourself.</p>
 <ul>
-  <li><strong>Disconnect a bank:</strong> Settings → Bank sync. Kepler's server deletes the access token and any data still waiting, and Plaid's access is revoked. The history already on your computer stays until you delete it. Deleting your Kepler account disconnects every bank the same way.</li>
-  <li><strong>Delete accounts or transactions:</strong> from the account's page in Kepler.</li>
-  <li><strong>Delete your Kepler account:</strong> Settings → Kepler account → Delete account. You have 7 days to change your mind by signing in; after that, everything Kepler's server holds about you is removed for good. Your vault on your computer isn't touched.</li>
-  <li><strong>Delete everything:</strong> delete your Kepler account if you have one, uninstall Kepler, and delete your vault folder and any backups you made.</li>
+  <li><strong>Disconnecting a bank</strong> (Settings → Bank sync) deletes the access token and any data still waiting on our server, and revokes Plaid's access. History already on your computer stays until you delete it. Deleting your Kepler account disconnects every bank the same way.</li>
+  <li><strong>Accounts and transactions</strong> can be deleted from the account's page in Kepler.</li>
+  <li><strong>Your Kepler account</strong> can be deleted in Settings → Kepler account → Delete account. You can cancel the deletion by signing in within 7 days. After that, everything our server holds about you is permanently deleted. Your vault on your computer isn't affected.</li>
+  <li><strong>To remove everything</strong>, delete your Kepler account if you have one, uninstall Kepler, and delete your vault folder and any backups you made.</li>
 </ul>
-<p>Your financial records are kept on your computer, not by us, so you already have access to, a copy of, and control over all of them in Kepler. Kepler's server holds only what this policy describes: your account, your bank connections, and bank data waiting for your computer, which it can't read. For your Kepler account, Settings shows what the server holds and lets you change or delete it. Depending on where you live, you may have rights such as access, correction and deletion; for anything you can't do in Kepler, contact us below.</p>
 
-<h2>Who else handles data</h2>
-<ul>
-  <li><strong>Render</strong> hosts Kepler's server and its database, in the United States.</li>
-  <li><strong>Anthropic</strong> provides the AI, only when you use it.</li>
-  <li><strong>Plaid</strong> connects your bank, only when you ask it to, and exchanges data with Kepler's server.</li>
-  <li>An email delivery service sends account emails (codes and notices).</li>
-</ul>
-<p>Each gets only what its part needs, and handles it under its own terms.</p>
+<h2>Your rights</h2>
+<p>Your financial records are kept on your computer rather than by us, so you already have full access to them and control over them in Kepler. Our server holds only what this policy describes, and it can't read your bank data. Settings shows what our server holds about your Kepler account and lets you change or delete it. Depending on where you live, you may have the right to access, correct or delete your personal information. For anything you can't do in the app, contact us.</p>
 
-<h2>Children, changes and contact</h2>
+<h2>Service providers</h2>
 <ul>
-  <li><strong>Children:</strong> Kepler is not meant for anyone under 18.</li>
-  <li><strong>Changes:</strong> if this policy changes, the new version will be posted here with a new date, and Kepler will show a notice on its next update.</li>
-  <li><strong>Contact:</strong> questions about privacy go to Kepler Software LLC, <a href="mailto:privacy@keplerportfolio.com">privacy@keplerportfolio.com</a>.</li>
+  <li><strong>Render</strong> hosts our server and database in the United States.</li>
+  <li><strong>Anthropic</strong> provides the AI features, only when you use them.</li>
+  <li><strong>Plaid</strong> connects your banks when you ask it to, and exchanges data with our server.</li>
+  <li>An email delivery provider sends account emails such as codes and notices.</li>
 </ul>
-<footer>Kepler is a desktop app for managing personal and business finances.</footer>
+<p>Each provider receives only the information it needs to do its job and handles it under its own terms.</p>
+
+<h2>Our website and beta waitlist</h2>
+<p>keplerportfolio.com doesn't use cookies or analytics, and it doesn't load content from other companies. The site is hosted on GitHub Pages. GitHub keeps standard server logs, including IP addresses, under its own privacy statement.</p>
+<p>If you join the beta waitlist, we store your email address and the date you signed up. We use it only to invite you to the beta and to let you know when Kepler launches. We delete the waitlist within 30 days after Kepler's public launch, or remove your address sooner if you email <a href="mailto:privacy@keplerportfolio.com">privacy@keplerportfolio.com</a>.</p>
+
+<h2>Children</h2>
+<p>Kepler isn't intended for anyone under 18.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we update this policy, we'll post the new version here with a new date, and Kepler will show a notice after its next update.</p>
+
+<h2>Contact us</h2>
+<p>Questions about this policy or your data can be sent to Kepler Software LLC at <a href="mailto:privacy@keplerportfolio.com">privacy@keplerportfolio.com</a>.</p>
 </main>
+<footer class="site-footer"><div class="in">
+  <span>© 2026 Kepler Software LLC</span>
+  <a class="push" href="/privacy/">Privacy</a>
+  <a href="/security/">Security</a>
+  <a href="/terms/">Terms</a>
+</div></footer>
 </body>
 </html>

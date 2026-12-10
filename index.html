@@ -3,42 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kepler</title>
-<meta name="description" content="Kepler is a Windows desktop app for managing personal and business finances. Your data stays encrypted on your own computer.">
-<link rel="icon" type="image/png" href="icon.png">
+<title>Kepler: the command center for everything you own</title>
+<meta name="description" content="Kepler is a Windows desktop app for your household and your companies: entities, cash flow, forecasts, taxes and holdings, kept in an encrypted vault on your own PC.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  body { margin: 0; background: #0f1830; color: #f6f1ea; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 72px 24px 56px; }
-  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-  .brand img { width: 72px; height: 72px; border-radius: 16px; }
-  h1 { font-size: 40px; margin: 0; letter-spacing: -0.02em; }
-  .lead { font-size: 20px; color: #d9d3ca; margin: 0 0 32px; }
-  h2 { font-size: 18px; margin: 36px 0 8px; color: #fff; }
-  ul { padding-left: 20px; } li { margin: 6px 0; color: #d9d3ca; }
-  a { color: #8fb8ea; }
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid #26314f; color: #8a93ad; font-size: 14px; }
+body{margin:0;background:#0b0b0b}
+a{color:#efefef}a:hover{color:#ffffff}
+@keyframes kp-tw{0%,100%{opacity:1}50%{opacity:0.35}}
+.kp-tw{animation:kp-tw 4s ease-in-out infinite}
+.kp-tw2{animation:kp-tw 6s ease-in-out infinite 1.5s}
+@media (prefers-reduced-motion: reduce){.kp-tw,.kp-tw2{animation:none}}
 </style>
 </head>
 <body>
-<main>
-  <div class="brand"><img src="icon.png" alt=""><h1>Kepler</h1></div>
-  <p class="lead">A Windows desktop app for managing personal and business finances: your accounts, investments, companies, real estate and loans in one place.</p>
+<div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #efefef; background: #0b0b0b; min-height: 100vh; position: relative">
+  <div id="kp-stars" aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 1; transition: opacity 0.15s linear">
+    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(51,140,237,0.07), rgba(11,11,11,0) 70%)"></div>
+    <div style="position: absolute; top: 0; left: 0; width: 1px; height: 1px; border-radius: 50%; background: transparent; " data-stars="s"></div>
+    <div class="kp-tw2" style="position: absolute; top: 0; left: 0; width: 2px; height: 2px; border-radius: 50%; background: transparent; " data-stars="m"></div>
+    <div class="kp-tw" style="position: absolute; top: 0; left: 0; width: 3px; height: 3px; border-radius: 50%; background: transparent; " data-stars="l"></div>
+  </div>
+  <div style="position: relative; z-index: 1">
+  <header style="border-bottom: 1px solid rgba(255,255,255,0.09)">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+      <img src="/img/kepler-logo-light.png" alt="Kepler" style="height: 28px; width: auto">
+      <nav style="display: flex; flex-wrap: wrap; gap: 28px; margin-left: auto; font-size: 15px">
+        <a href="#features-s" style="text-decoration: none; color: #9c9c9c">Product</a>
+        <a href="#privacy-s" style="text-decoration: none; color: #9c9c9c">Security</a>
+        <a href="#plans-s" style="text-decoration: none; color: #9c9c9c">Pricing</a>
+        <a href="mailto:support@keplerportfolio.com" style="text-decoration: none; color: #9c9c9c">Support</a>
+      </nav>
+      <a href="#beta-s" style="background: #e9e3d8; color: #0b0b0b; padding: 10px 18px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none">Join the beta</a>
+    </div>
+  </header>
 
-  <h2>Your data stays on your computer</h2>
-  <ul>
-    <li>Everything is stored in an encrypted vault on your own PC. There is no Kepler account, server or cloud.</li>
-    <li>Kepler does not sell or share your data, show ads, or use tracking or analytics.</li>
-    <li>Sign-in uses a password plus an authenticator code, or a passkey such as Windows Hello.</li>
-  </ul>
+  <section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; letter-spacing: 0.06em; border: 1px solid rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 999px">PRIVATE BETA · WINDOWS 10 AND 11</span>
+    <h1 style="margin: 0; font-size: clamp(39px, 4.72vw, 68px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; max-width: 940px">The command center for everything you own.</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #9c9c9c; max-width: 680px">Households, LLCs, partnerships, portfolios and properties in one place, with forecasts and CPA-ready reports. It runs on your PC, and your data stays there.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+      <a href="#beta-s" style="background: #e9e3d8; color: #0b0b0b; padding: 15px 24px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none">Join the beta</a>
+      <a href="#privacy-s" style="color: #efefef; padding: 15px 24px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255,255,255,0.14)">What we can and can't see</a>
+    </div>
+  </section>
 
-  <h2>Connecting your bank</h2>
-  <ul>
-    <li>Bank connections go through <a href="https://plaid.com" rel="noopener noreferrer">Plaid</a>, only when you choose to connect and only after you agree in Plaid's own window.</li>
-    <li>Kepler reads balances, transactions, investment holdings and loan details to show your net worth, cash flow and debt. It never sees your bank username or password.</li>
-    <li>You can disconnect a bank at any time in Kepler, or at <a href="https://my.plaid.com" rel="noopener noreferrer">my.plaid.com</a>.</li>
-  </ul>
+  <section style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 120px">
+    <div style="background: #191919; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.95)">
+        <div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span></div>
+        <img src="/img/overview.webp" alt="Kepler Overview: net worth split into personal and entity-held, allocation by asset class and by holder, cash position and upcoming dates" style="display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top left">
+      </div>
+    <p style="margin: 14px 0 0; text-align: center; font-size: 13px; color: #8a8a8a">Kepler on Windows, with fictional demo data.</p>
+  </section>
 
-  <footer><a href="privacy/">Privacy policy</a></footer>
-</main>
+  <section style="padding: 0 32px 120px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 112px">
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+        <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c">/cash-flow</div>
+          <h2 style="margin: 0; font-size: clamp(21px, 2.50vw, 36px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600">Twelve months back, twelve ahead.</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9c9c9c">Actual cash in and out across every entity, with transfers between your own accounts taken out, and the forecast running on from where history stops.</p>
+        </div>
+        <div style="flex: 999 1 640px; min-width: 0">
+          <div style="background: #191919; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.95)">
+        <div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span></div>
+        <img loading="lazy" src="/img/cash-flow.webp" alt="Cash Flow: twelve months of cash in and out, with the forecast shown hatched" style="display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top left">
+      </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: 56px; align-items: center">
+        <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c">/entities</div>
+          <h2 style="margin: 0; font-size: clamp(21px, 2.50vw, 36px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600">See who owns what, at a glance.</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9c9c9c">Every LLC, trust and partnership on one ownership chart, with your share carried through each layer to a look-through net worth.</p>
+        </div>
+        <div style="flex: 999 1 640px; min-width: 0">
+          <div style="background: #191919; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.95)">
+        <div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span></div>
+        <img loading="lazy" src="/img/entities.webp" alt="Entities: an ownership chart of LLCs, a trust, partnerships and partners" style="display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top left">
+      </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+        <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c">/taxes</div>
+          <h2 style="margin: 0; font-size: clamp(21px, 2.50vw, 36px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600">Tax season, already sorted.</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9c9c9c">Kepler finds the business, rental and deduction figures for your return, tracks which forms are still coming, and builds a package for each entity your CPA prepares.</p>
+        </div>
+        <div style="flex: 999 1 640px; min-width: 0">
+          <div style="background: #191919; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.95)">
+        <div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span></div>
+        <img loading="lazy" src="/img/taxes.webp" alt="Taxes: figures found for the return, forms to collect and CPA packages per entity" style="display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top left">
+      </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; gap: 56px; align-items: center">
+        <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c">/holdings</div>
+          <h2 style="margin: 0; font-size: clamp(21px, 2.50vw, 36px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600">Returns you can stand behind.</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9c9c9c">Paid-in, distributions, marks, MOIC and IRR for every company, property and fund, with each entity's ownership applied.</p>
+        </div>
+        <div style="flex: 999 1 640px; min-width: 0">
+          <div style="background: #191919; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.95)">
+        <div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span></div>
+        <img loading="lazy" src="/img/holdings.webp" alt="Holdings: every position with paid-in capital, distributions, value, MOIC and IRR" style="display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top left">
+      </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+        <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c">/assistant · optional</div>
+          <h2 style="margin: 0; font-size: clamp(21px, 2.50vw, 36px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 600">Ask your books a question.</h2>
+          <p style="margin: 0; font-size: 17px; line-height: 1.65; color: #9c9c9c">Kepler AI answers from your own records, with the figures to back it up. It's off until you turn it on, and only what each answer needs leaves your PC.</p>
+        </div>
+        <div style="flex: 999 1 640px; min-width: 0">
+          <div style="background: #191919; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(0,0,0,0.95)">
+        <div style="display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.09)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #333333"></span><span style="margin-left: 10px; font-size: 12px; color: #9c9c9c">Kepler AI · Assistant</span></div>
+        <img loading="lazy" src="/img/assistant.webp" alt="Kepler AI answering whether Cedar Point Mechanical can cover its SBA loan: a summary and a 12-month cash table" style="display: block; width: 100%; height: auto; aspect-ratio: 941 / 700">
+      </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features-s" style="border-top: 1px solid rgba(255,255,255,0.09); padding: 104px 32px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+      <h2 style="margin: 0; font-size: clamp(26px, 3.06vw, 44px); letter-spacing: -0.025em; font-weight: 600; max-width: 760px">One app for the household and the holding companies.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; margin-bottom: 14px">/entities</div><h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 600">Every LLC, partnership and property</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9c9c9c">Ownership, accounts, loans and K-1 figures for each one, with a combined view on top.</p></div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; margin-bottom: 14px">/forecast</div><h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 600">See next year before it happens</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9c9c9c">Patterns from your history plus the changes you describe, in personal and business views.</p></div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; margin-bottom: 14px">/taxes</div><h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 600">Hand your CPA a clean package</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9c9c9c">Financial statements per entity, and an export for H&amp;R Block desktop.</p></div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; margin-bottom: 14px">/sync</div><h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 600">Bank sync through Plaid</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9c9c9c">Banks, brokerages and loans, updated even while your PC is off.</p></div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; margin-bottom: 14px">/assistant</div><h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 600">Ask your numbers a question</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9c9c9c">Kepler AI answers from your own data, and reads statements and K-1s into forms for you to check.</p></div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; margin-bottom: 14px">/budgets</div><h3 style="margin: 0 0 10px; font-size: 21px; font-weight: 600">Budgets by entity</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #9c9c9c">Plan household and business spending separately, and see the month's direction early.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="design-s" style="padding: 120px 32px; border-top: 1px solid rgba(255,255,255,0.09)">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end">
+        <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; letter-spacing: 0.06em">PRIVACY</div>
+          <h2 style="margin: 0; font-size: clamp(32px, 3.89vw, 56px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600">Private by design,<br>not by promise.</h2>
+        </div>
+        <p style="flex: 1 1 400px; margin: 0; font-size: 19px; line-height: 1.6; color: #b5b5b5">Most finance apps keep your records on their servers. Kepler keeps them in an encrypted vault on your own PC, and we built it so that even we can't read your finances.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e9e3d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 600">Encrypted twice</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">The whole vault is encrypted on disk with AES-256, and account numbers are encrypted a second time.</p>
+        </div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e9e3d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3"></path><path d="m16 7 3 3"></path><path d="m18 5 2 2"></path></svg>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 600">A key Windows guards</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">Your vault's key is locked in Windows' own protected storage, tied to your Windows sign-in.</p>
+        </div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e9e3d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"></path><path d="m9 12 2 2 4-4"></path></svg>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 600">Two-step where it counts</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">Your Kepler account requires two-step sign-in, and connecting a bank also asks for a passkey such as Windows Hello.</p>
+        </div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e9e3d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.1A9.6 9.6 0 0 1 12 5c5 0 9 4.5 10 7-.4 1-1.2 2.3-2.4 3.6"></path><path d="M6.6 6.6C4.4 8 2.8 10.1 2 12c1 2.5 5 7 10 7 1.7 0 3.3-.5 4.6-1.3"></path></svg>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 600">No ads, no tracking, nothing sold</h3>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">Kepler doesn't sell, rent or share your data, show ads, or use tracking or analytics. Not in the app, and not on this site.</p>
+        </div>
+      </div>
+      <a href="/privacy/" style="font-weight: 600; align-self: flex-start">Read the privacy policy →</a>
+    </div>
+  </section>
+
+  <section id="privacy-s" style="background: #efefef; color: #0b0b0b; padding: 104px 32px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px">
+      <div style="flex: 1 1 380px">
+        <h2 style="margin: 0 0 16px; font-size: clamp(26px, 3.06vw, 44px); letter-spacing: -0.025em; font-weight: 600">What our server can and can't see</h2>
+        <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.6; color: #3d3d3d">Plainly stated, so you can judge for yourself. The full design goes to an outside security review before launch.</p>
+        <a href="/security/" style="font-weight: 600; color: #0b0b0b">Read the security design →</a>
+      </div>
+      <div style="flex: 1 1 560px; min-width: 0; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 16px">
+          <thead><tr style="text-align: left; color: #5c5c5c; font-family: 'IBM Plex Mono', monospace; font-size: 13px"><th style="padding: 12px 0; font-weight: 500">DATA</th><th style="padding: 12px 0; font-weight: 500">KEPLER'S SERVER</th></tr></thead>
+          <tbody>
+            <tr style="border-top: 1px solid #cfcfcf"><td style="padding: 18px 16px 18px 0">Transactions, balances, entities, notes</td><td style="padding: 18px 0; font-weight: 600">Can't read: on your PC only</td></tr>
+            <tr style="border-top: 1px solid #cfcfcf"><td style="padding: 18px 16px 18px 0">Bank data on its way to you</td><td style="padding: 18px 0; font-weight: 600">Can't read: sealed to your vault</td></tr>
+            <tr style="border-top: 1px solid #cfcfcf"><td style="padding: 18px 16px 18px 0">Your password</td><td style="padding: 18px 0; font-weight: 600">Never sent</td></tr>
+            <tr style="border-top: 1px solid #cfcfcf; border-bottom: 1px solid #cfcfcf"><td style="padding: 18px 16px 18px 0">Email, devices, AI usage counts</td><td style="padding: 18px 0; font-weight: 600">Kept, to run your account</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans-s" style="padding: 104px 32px; border-top: 1px solid rgba(255,255,255,0.09)">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end">
+        <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 18px">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; letter-spacing: 0.06em">PLANS</div>
+          <h2 style="margin: 0; font-size: clamp(26px, 3.06vw, 44px); letter-spacing: -0.025em; font-weight: 600">Simple plans. Every feature in both paid ones.</h2>
+        </div>
+        <p style="flex: 1 1 380px; margin: 0; font-size: 18px; line-height: 1.6; color: #9c9c9c">The paid plans differ only in how many entities you manage and how much Kepler AI you use. Pricing is announced at launch.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch">
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 24px; font-weight: 600">Free</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">Kepler on one PC, kept by hand.</p></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #efefef">$0</div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; color: #c9c9c9; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 20px">
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Your encrypted vault on one PC</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Manual entry and CSV import</li>
+            <li style="display: flex; gap: 10px; color: #6f6f6f"><span>–</span>No bank sync or Kepler AI</li>
+          </ul>
+        </div>
+        <div style="background: #191919; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+          <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 24px; font-weight: 600">Personal</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">Your household plus one business.</p></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #efefef">Pricing at launch</div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; color: #c9c9c9; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 20px">
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Personal entity and 1 business entity</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Bank sync, even while your PC is off</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Kepler AI with a monthly allowance</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Forecast, statements and CPA packages</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Encrypted cloud copy for your other PCs</li>
+          </ul>
+        </div>
+        <div style="background: #191919; border: 1px solid rgba(233,227,216,0.45); border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px; box-shadow: 0 30px 80px -40px rgba(233,227,216,0.25)">
+          <div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 12px"><h3 style="margin: 0; font-size: 24px; font-weight: 600">Pro</h3><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #0b0b0b; background: #e9e3d8; padding: 3px 8px; border-radius: 999px">HOLDING COMPANIES</span></div><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9c9c9c">Every entity you own, in one place.</p></div>
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #efefef">Pricing at launch</div>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; color: #c9c9c9; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 20px">
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Unlimited entities</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>A larger Kepler AI allowance</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Ownership chart, loans and covenants</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>K-1 figures for every partnership</li>
+            <li style="display: flex; gap: 10px"><span style="color: #e9e3d8">✓</span>Everything in Personal</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 15px; color: #9c9c9c">Beta testers use every feature free while the beta lasts.</p>
+    </div>
+  </section>
+
+  <section id="beta-s" style="padding: 104px 32px; text-align: center">
+    <div style="max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; align-items: center">
+      <h2 style="margin: 0; font-size: clamp(26px, 3.06vw, 44px); letter-spacing: -0.025em; font-weight: 600">Get early access</h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #9c9c9c">The private beta opens to a small group first, and it&#39;s free while it lasts.</p>
+      <form id="waitlist" novalidate style="display: flex; flex-wrap: wrap; gap: 10px; width: 100%; max-width: 520px">
+        <label for="beta-email-s" style="position: absolute; left: -9999px">Email</label>
+        <input id="beta-email-s" name="email" type="email" required autocomplete="email" placeholder="you@example.com" style="flex: 1 1 240px; padding: 14px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: #191919; color: #efefef; font-size: 16px; font-family: inherit">
+        <div aria-hidden="true" style="position: absolute; left: -9999px"><label for="beta-website">Leave this empty</label><input id="beta-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button type="submit" style="padding: 14px 22px; border-radius: 8px; border: 0; background: #e9e3d8; color: #0b0b0b; font-size: 16px; font-weight: 600; font-family: inherit; cursor: pointer">Request invite</button>
+      </form>
+      <p id="waitlist-status" role="status" aria-live="polite" style="margin: 0; min-height: 24px; font-size: 15px; color: #9c9c9c"></p>
+      <p style="margin: 0; font-size: 13px; color: #8a8a8a">We keep only your email address, to invite you. See the <a href="/privacy/" style="color: #9c9c9c">privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid rgba(255,255,255,0.09); padding: 32px">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; color: #9c9c9c">
+      <span>© 2026 Kepler Software LLC</span>
+      <a href="/privacy/" style="margin-left: auto; color: #9c9c9c">Privacy</a>
+      <a href="/security/" style="color: #9c9c9c">Security</a>
+      <a href="/terms/" style="color: #9c9c9c">Terms</a>
+    </div>
+  </footer>
+  </div>
+</div>
+<script>
+(function(){
+  var seed=20261209;function rand(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;}
+  function layer(n,a0,a1){var o=[];for(var i=0;i<n;i++){var x=Math.round(rand()*2560),y=Math.round(rand()*1600),a=(a0+rand()*(a1-a0)).toFixed(2);o.push(x+'px '+y+'px rgba(239,239,239,'+a+')');}return o.join(', ');}
+  document.querySelector('[data-stars="s"]').style.boxShadow=layer(420,0.25,0.7);
+  document.querySelector('[data-stars="m"]').style.boxShadow=layer(90,0.4,0.85);
+  document.querySelector('[data-stars="l"]').style.boxShadow=layer(18,0.6,1);
+  var stars=document.getElementById('kp-stars');
+  function onScroll(){stars.style.opacity=Math.max(0.08,1-(window.scrollY||0)/1100);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  var form=document.getElementById('waitlist'),status=document.getElementById('waitlist-status');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=form.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Enter a valid email address.';status.style.color='#f0a3a3';return;}
+    var btn=form.querySelector('button');btn.disabled=true;status.style.color='#9c9c9c';status.textContent='Sending…';
+    fetch('https://api-staging.keplerportfolio.com/v1/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:email,website:form.website.value})})
+      .then(function(r){
+        if(r.ok){form.reset();status.style.color='#efefef';status.textContent="Thanks. We'll email you when your invite is ready.";return;}
+        return r.json().catch(function(){return {};}).then(function(j){status.style.color='#f0a3a3';status.textContent=(j&&j.error&&j.error.message)||'Something went wrong. Try again in a minute.';});
+      })
+      .catch(function(){status.style.color='#f0a3a3';status.textContent="Couldn't reach Kepler. Check your connection and try again.";})
+      .then(function(){btn.disabled=false;});
+  });
+})();
+</script>
 </body>
 </html>

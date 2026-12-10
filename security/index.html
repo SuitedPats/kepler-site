@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security: how Kepler keeps your finances private</title>
+<meta name="description" content="How Kepler protects your financial data: an encrypted vault on your PC, keys only you hold, and a server that can't read your records.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a href="/" aria-label="Kepler home"><img src="/img/kepler-logo-light.png" alt="Kepler"></a>
+  <nav>
+    <a href="/#features-s">Product</a>
+    <a href="/security/" aria-current="page">Security</a>
+    <a href="/#plans-s">Pricing</a>
+    <a href="mailto:support@keplerportfolio.com">Support</a>
+  </nav>
+</div></header>
+<main class="doc">
+<p class="label">SECURITY</p>
+<h1>How Kepler keeps your finances private</h1>
+<p class="updated">Last updated December 10, 2026</p>
+<p class="lead">Kepler keeps your financial records on your own PC, and our server is designed so it can't read them. This page explains how that works and where its limits are.</p>
+
+<h2>Where your data lives</h2>
+<p>Everything you enter or connect (entities, accounts, transactions, holdings, budgets, forecasts, notes and documents) is stored in a vault on your PC. The whole vault is encrypted on disk with AES-256, and account numbers are encrypted a second time inside it. The vault's key is held by Windows' own protected storage and tied to your Windows sign-in.</p>
+<p>The free plan doesn't need a Kepler account, and your financial data never goes to our server. An optional account adds bank sync, Kepler AI and an encrypted copy of your vault for your other PCs.</p>
+
+<h2>What our server can and can't see</h2>
+<table>
+  <thead><tr><th>Data</th><th>Our server</th></tr></thead>
+  <tbody>
+    <tr><td>Transactions, balances, entities, notes</td><td><strong>Can't read.</strong> They stay on your PC. A cloud copy, if you turn it on, is encrypted on your PC before it leaves.</td></tr>
+    <tr><td>Bank data on its way to you</td><td><strong>Can't read once stored.</strong> It's sealed to a key only your vault has.</td></tr>
+    <tr><td>Your password and 24-word recovery key</td><td><strong>Never sent.</strong></td></tr>
+    <tr><td>Your email, devices, plan and AI usage counts</td><td><strong>Kept,</strong> to run your account.</td></tr>
+  </tbody>
+</table>
+
+<h2>Your keys</h2>
+<p>When you create a Kepler account, your PC runs your password through Argon2id, a deliberately slow function that makes password guessing expensive, to produce two separate keys.</p>
+<ul>
+  <li>A <strong>sign-in key</strong>, which proves to our server that you know your password.</li>
+  <li>A <strong>password key</strong>, which never leaves your PC and unlocks your account key.</li>
+</ul>
+<p>Your account key protects your vault's key. Our server stores it only in encrypted form, once locked with your password key and once with a 24-word recovery key that you keep. The server has the locked copies but never the keys that open them.</p>
+<p>As a result, we can't reset your password for you. If you lose both your password and your recovery key, no one (including us) can open your cloud copy. The vault on your PC isn't affected.</p>
+
+<h2>Signing in</h2>
+<ul>
+  <li>Your Kepler account requires two-step sign-in with an authenticator app.</li>
+  <li>Connecting a bank also asks for a passkey, such as Windows Hello.</li>
+  <li>Sign-in attempts and email codes are rate-limited, and sessions can be revoked device by device.</li>
+  <li>Changes such as a new email address or a bank connected or removed are emailed to you.</li>
+</ul>
+
+<h2>Bank sync</h2>
+<p>Kepler connects to banks through Plaid. You enter your bank login in Plaid's window, and Kepler never sees it.</p>
+<p>To sync while your PCs are off, our server keeps the access token Plaid issues for each connection. Tokens are encrypted with a key kept apart from the database, and no part of the server returns them. When new bank data arrives, the server seals it to your vault's own key before storing it, and deletes it once your PC has collected it, or after 30 days.</p>
+<p><strong>If our server were compromised.</strong> Someone who gained full control of our server could use those tokens to download new bank data until we revoked them. They still couldn't read your vault or any bank data already sealed to it. If that ever happened, we would revoke every token with Plaid and notify you.</p>
+
+<h2>Kepler AI</h2>
+<p>Kepler AI is optional. When you ask a question, the parts of your data the question needs are sent through our server to Anthropic, our AI provider, to produce the answer. Our server doesn't keep your questions or the answers. It only records how much you used. Anthropic handles those requests under its commercial terms, which say it doesn't train its models on them.</p>
+
+<h2>No ads, no tracking</h2>
+<p>We don't sell, rent or share your data, show ads, or use tracking or analytics. That applies to this website too, which doesn't load anything from other companies, including its fonts.</p>
+
+<h2>Independent review</h2>
+<p>Before beta testers join, an independent security firm will review the parts that protect your data: the key design, the sealing of bank data, and the bank-sync server. We'll fix any issues they find, have the fixes verified, and plan to publish a summary of the results here.</p>
+
+<h2>Reporting a problem</h2>
+<p>If you think you've found a security issue in Kepler, email <a href="mailto:security@keplerportfolio.com">security@keplerportfolio.com</a>. Please give us a reasonable chance to fix it before disclosing it publicly. We'll respond, keep you updated, and credit you if you'd like.</p>
+<p>For how we handle personal information, see the <a href="/privacy/">privacy policy</a>.</p>
+</main>
+<footer class="site-footer"><div class="in">
+  <span>© 2026 Kepler Software LLC</span>
+  <a class="push" href="/privacy/">Privacy</a>
+  <a href="/security/">Security</a>
+  <a href="/terms/">Terms</a>
+</div></footer>
+</body>
+</html>
