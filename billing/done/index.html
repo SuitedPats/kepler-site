@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kepler billing</title>
+<meta name="description" content="Back from Stripe: what happens next with your Kepler plan.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a href="/" aria-label="Kepler home"><img src="/img/kepler-logo-light.png" alt="Kepler"></a>
+  <nav>
+    <a href="/#features-s">Product</a>
+    <a href="/security/">Security</a>
+    <a href="/#plans-s">Pricing</a>
+    <a href="mailto:support@keplerportfolio.com">Support</a>
+  </nav>
+</div></header>
+<main class="doc">
+<p class="label">BILLING</p>
+<div id="done">
+<h1>You're all set</h1>
+<p class="lead">Stripe has your payment details. Head back to Kepler: your plan shows in Settings → Kepler account within a minute. If it doesn't, click the refresh button next to Manage billing.</p>
+<p>If you started a free trial, you won't be charged until it ends. You can cancel before then from Manage billing in Kepler.</p>
+</div>
+<div id="cancelled" hidden>
+<h1>Checkout cancelled</h1>
+<p class="lead">Nothing was charged. You can choose a plan any time from Settings → Kepler account.</p>
+</div>
+<div id="back" hidden>
+<h1>Back to Kepler</h1>
+<p class="lead">Any changes you made to your billing show in Kepler within a minute.</p>
+</div>
+<p>You can close this tab. Questions about billing go to <a href="mailto:support@keplerportfolio.com">support@keplerportfolio.com</a>.</p>
+<script>
+  (function () {
+    var c = new URLSearchParams(location.search).get("checkout");
+    var show = c === "done" ? "done" : c === "cancelled" ? "cancelled" : "back";
+    ["done", "cancelled", "back"].forEach(function (id) { document.getElementById(id).hidden = id !== show; });
+  })();
+</script>
+</main>
+<footer class="site-footer"><div class="in">
+  <span>© 2026 Kepler Software LLC</span>
+  <a class="push" href="/privacy/">Privacy</a>
+  <a href="/security/">Security</a>
+  <a href="/terms/">Terms</a>
+</div></footer>
+</body>
+</html>
