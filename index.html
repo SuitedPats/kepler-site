@@ -22,12 +22,13 @@ a{color:#efefef}a:hover{color:#ffffff}
 <body>
 <div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #efefef; background: #0b0b0b; min-height: 100vh; position: relative">
   <div id="kp-stars" aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 1; transition: opacity 0.15s linear">
-    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(51,140,237,0.07), rgba(11,11,11,0) 70%)"></div>
+    <canvas id="kp-glow" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s"></canvas>
     <div style="position: absolute; top: 0; left: 0; width: 1px; height: 1px; border-radius: 50%; background: transparent; " data-stars="s"></div>
     <div class="kp-tw2" style="position: absolute; top: 0; left: 0; width: 2px; height: 2px; border-radius: 50%; background: transparent; " data-stars="m"></div>
     <div class="kp-tw" style="position: absolute; top: 0; left: 0; width: 3px; height: 3px; border-radius: 50%; background: transparent; " data-stars="l"></div>
   </div>
   <div style="position: relative; z-index: 1">
+  <canvas id="kp-disc" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; display: block; opacity: 0; transition: opacity 0.8s"></canvas>
   <header style="border-bottom: 1px solid rgba(255,255,255,0.09)">
     <div style="max-width: 1240px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
       <img src="/img/kepler-logo-light.png" alt="Kepler" style="height: 28px; width: auto">
@@ -41,7 +42,7 @@ a{color:#efefef}a:hover{color:#ffffff}
     </div>
   </header>
 
-  <section style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+  <section id="kp-hero" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
     <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #9c9c9c; letter-spacing: 0.06em; border: 1px solid rgba(255,255,255,0.14); padding: 6px 12px; border-radius: 999px">PRIVATE BETA · WINDOWS 10 AND 11</span>
     <h1 style="margin: 0; font-size: clamp(39px, 4.72vw, 68px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 600; max-width: 940px">The command center for everything you own.</h1>
     <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #9c9c9c; max-width: 680px">Households, LLCs, partnerships, portfolios and properties in one place, with forecasts and CPA-ready reports. It runs on your PC, and your data stays there.</p>
@@ -295,6 +296,102 @@ a{color:#efefef}a:hover{color:#ffffff}
       .catch(function(){status.style.color='#f0a3a3';status.textContent="Couldn't reach Kepler. Check your connection and try again.";})
       .then(function(){btn.disabled=false;});
   });
+})();
+</script>
+<script>
+(function(){
+  /* Hero background: a disc of star dust on Keplerian orbits (inner grains orbit faster,
+     period ~ a^1.5), in three soft rings, plus a faint blue glow. Rules: one still frame
+     under prefers-reduced-motion; stops when the tab is hidden or the hero is scrolled
+     away; 30 fps and half the grains on low-end machines; grain count shrinks if frames
+     run late. The glow is painted with per-pixel dither because a CSS gradient this faint
+     on near-black shows oval bands. No outside scripts. */
+  var cv=document.getElementById('kp-disc'),glow=document.getElementById('kp-glow');
+  if(!cv||!cv.getContext)return;
+  var ctx=cv.getContext('2d'),mq=matchMedia('(prefers-reduced-motion: reduce)');
+  var low=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||8)<=4;
+  var cap=low?30:60,dprCap=low?1:1.5,budget=low?0.5:1;
+  var W=1,H=1,dpr=1,N=0,P,G={},t=30,px=.5,py=.5,tx=.5,ty=.5,raf=0,last=0,late=0,frames=0,hidden=document.hidden,onScreen=true;
+  var COL=['#F6F1EA','#9cc0f0'],AL=[.24,.42,.62,.88],B=[],U=new Int32Array(8);
+  function seeded(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+  function gauss(r){var u=Math.max(1e-6,r()),v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v);}
+
+  function paintGlow(){
+    if(!glow)return;
+    var w=Math.max(1,Math.round(glow.clientWidth)),h=Math.max(1,Math.round(glow.clientHeight));
+    glow.width=w;glow.height=h;var g=glow.getContext('2d'),img=g.createImageData(w,h),d=img.data;
+    var L=[[.5,0,.49,.35,.07],[.5,.54,.7,.42,.06]];
+    for(var y=0;y<h;y++){for(var x=0;x<w;x++){var R=11,Gc=11,Bc=11;
+      for(var k=0;k<2;k++){var l=L[k],dx=(x+.5-l[0]*w)/(l[2]*w),dy=(y+.5-l[1]*h)/(l[3]*h),q=dx*dx+dy*dy;
+        if(q<1){var a=l[4]*(1-Math.sqrt(q));R+=(51-R)*a;Gc+=(140-Gc)*a;Bc+=(237-Bc)*a;}}
+      var i=(y*w+x)*4,n=Math.random()+Math.random()-1;d[i]=R+n;d[i+1]=Gc+n;d[i+2]=Bc+n;d[i+3]=255;}}
+    g.putImageData(img,0,0);
+  }
+
+  function setup(){
+    var r=seeded(1977),hero=document.getElementById('kp-hero'),hr=hero?hero.getBoundingClientRect():null,cr=cv.getBoundingClientRect();
+    G.cx=W*.5;G.cy=H*.54;G.tilt=-9*Math.PI/180;G.flat=.24;G.amin=Math.min(W,H)*.30;G.amax=Math.hypot(W,H)*.62;
+    // dust fades behind the headline so the text stays clear
+    G.sh=hr?{cx:W*.5,cy:hr.top-cr.top+hr.height*.45,rx:W*.46,ry:hr.height*.75}:null;
+    P=new Float32Array(N*9);
+    for(var i=0;i<N;i++){
+      var u=r(),a,span=G.amax-G.amin,band=u<.42?1.08:u<.70?1.52:u<.82?2.05:0;
+      if(band)a=G.amin*(band+(band===1.08?.07:.05)*gauss(r));else a=G.amin+span*Math.pow(r(),.8);
+      a=Math.max(a,G.amin*.9);
+      var e=(band?.035:.10)*r(),w=r()*6.2832,M0=r()*6.2832,n=6.2832/(80*Math.pow(a/G.amin,1.5));
+      var big=r()<.025,s=big?2+r()*.8:.8+r()*r()*1.3;
+      P.set([a,e,w,M0,n,s,Math.floor(r()*3),r()<.14?1:0,r()],i*9);
+    }
+    B=[];for(var b=0;b<8;b++)B.push(new Float32Array(N*3));
+  }
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    var flat=G.flat+(py-.5)*.05,tilt=G.tilt+(px-.5)*.035,ct=Math.cos(tilt),st=Math.sin(tilt),sh=G.sh;
+    U.fill(0);
+    for(var i=0;i<N;i++){
+      var o=i*9,a=P[o],e=P[o+1],w=P[o+2],M=P[o+3]+P[o+4]*t,E=M+e*Math.sin(M);
+      E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+      var ox=a*(Math.cos(E)-e),oy=a*Math.sqrt(1-e*e)*Math.sin(E),cw=Math.cos(w),sw=Math.sin(w);
+      var X=ox*cw-oy*sw,Y=ox*sw+oy*cw,near=Y/a,sy=Y*flat,x=G.cx+X*ct-sy*st,y=G.cy+X*st+sy*ct;
+      if(x<-4||y<-4||x>W+4||y>H+4)continue;
+      var ai=P[o+6]+(near>.35?1:0);if(ai>3)ai=3;
+      if(sh){var qx=(x-sh.cx)/sh.rx,qy=(y-sh.cy)/sh.ry,qq=qx*qx+qy*qy;
+        if(qq<1){var v=AL[ai]*(1-.72*(1-Math.sqrt(qq)));
+          if(v<AL[0]){if(P[o+8]>v/AL[0])continue;ai=0;}else{while(ai>0&&AL[ai]>v)ai--;}}}
+      var bk=P[o+7]*4+ai,k=U[bk]++*3;B[bk][k]=x;B[bk][k+1]=y;B[bk][k+2]=P[o+5]*(1+.22*near);
+    }
+    for(var b=0;b<8;b++){var m=U[b];if(!m)continue;var A=B[b];ctx.globalAlpha=AL[b%4];ctx.fillStyle=COL[b>>2];ctx.beginPath();
+      for(var j=0;j<m*3;j+=3){var s=A[j+2];if(s<1.8)ctx.rect(A[j]-s/2,A[j+1]-s/2,s,s);else{ctx.moveTo(A[j]+s/2,A[j+1]);ctx.arc(A[j],A[j+1],s/2,0,6.2832);}}
+      ctx.fill();}
+    ctx.globalAlpha=1;
+  }
+  function resize(){
+    var r=cv.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,dprCap);W=Math.max(1,r.width);H=Math.max(1,r.height);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    N=Math.round(Math.max(700,Math.min(4200,2400*W*H/1e6*budget)));setup();draw();
+  }
+  function tick(now){
+    raf=requestAnimationFrame(tick);var min=1000/cap;if(last&&now-last<min-1.5)return;
+    var gap=last?now-last:min,dt=Math.min(gap,100)/1000;last=now;
+    var k=Math.min(1,dt*1000/700);px+=(tx-px)*k;py+=(ty-py)*k;t+=dt;draw();
+    if(gap<250){frames++;if(gap>min*1.6)late++;}
+    if(frames>=90){if(late>40&&budget>.2){budget*=.7;resize();}frames=0;late=0;}
+  }
+  function update(){
+    var run=!mq.matches&&!hidden&&onScreen;
+    if(run&&!raf){last=0;raf=requestAnimationFrame(tick);}
+    if(!run&&raf){cancelAnimationFrame(raf);raf=0;}
+  }
+  function start(){
+    resize();paintGlow();cv.style.opacity='1';if(glow)glow.style.opacity='1';
+    var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){resize();paintGlow();},150);});
+    document.addEventListener('visibilitychange',function(){hidden=document.hidden;update();});
+    if(mq.addEventListener)mq.addEventListener('change',update);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;update();}).observe(cv);
+    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tx=e.clientX/innerWidth;ty=e.clientY/innerHeight;},{passive:true});
+    update();
+  }
+  if(window.requestIdleCallback)requestIdleCallback(start,{timeout:600});else setTimeout(start,100);
 })();
 </script>
 </body>
