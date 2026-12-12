@@ -24,11 +24,11 @@
 <main class="doc">
 <p class="label">PRIVACY</p>
 <h1>Kepler Privacy Policy</h1>
-<p class="updated">Last updated December 10, 2026</p>
+<p class="updated">Last updated December 11, 2026</p>
 
 <h2>Overview</h2>
 <p>Kepler is a Windows desktop app made by Kepler Software LLC ("Kepler," "we," "us"). This policy explains what information Kepler handles, where it's kept, and who else is involved.</p>
-<p>In short, your financial data is stored on your own computer in an encrypted vault. If you create a Kepler account, our server holds your account details and encryption keys that we're unable to unlock. If you connect a bank, your bank data passes through our server encrypted so that only your copy of Kepler can read it. Otherwise, data leaves your computer only when you use the optional AI features or copy a backup somewhere yourself.</p>
+<p>In short, your financial data is stored on your own computer in an encrypted vault. If you create a Kepler account, our server holds your account details and encryption keys that we're unable to unlock. If you connect a bank, your bank data passes through our server encrypted so that only your copy of Kepler can read it. If you keep an encrypted cloud copy of a vault, it's encrypted on your computer before it's uploaded, and we can't read it. Otherwise, data leaves your computer only when you use the optional AI features or copy a backup somewhere yourself.</p>
 <p>We don't sell, rent or share your data. We don't show ads, and we don't use tracking or analytics.</p>
 
 <h2>Information stored on your computer</h2>
@@ -54,6 +54,8 @@
   <li>A security log of events such as sign-ins, failed sign-in attempts and password changes, with the time, the Kepler version and, where available, the country. We keep this log for one year.</li>
   <li>Your monthly Kepler AI usage (token counts and cost). We don't store what you asked.</li>
   <li>Your bank connections, if you have any (see "Bank connections" below).</li>
+  <li>Encrypted copies of your vault, if you keep one in Kepler Cloud (see "Encrypted cloud copy" below).</li>
+  <li>If you subscribe to a paid plan, your plan, its status and renewal date, and the ids Stripe uses for you and your subscription. Stripe processes your payment and keeps your card details. We never see your full card number.</li>
 </ul>
 <p>We only email you about your account, for example sign-in and recovery codes or a notice that your password changed. Our server logs record the type of request, the time and whether it succeeded. They don't include your questions, documents or financial data.</p>
 <p>Because we never have your keys, we can't recover them if you forget your password and lose your recovery key.</p>
@@ -67,6 +69,14 @@
   <li>Keeps basic records about the connection: when it was created, which types of data it covers, when it last synced and whether your bank needs you to log in again. We email you when a bank is connected, disconnected or needs you to log in again. These emails don't name the bank.</li>
 </ul>
 <p>Plaid's handling of your data is covered by the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener noreferrer">Plaid End User Privacy Policy</a>. You can disconnect a bank in Kepler at any time, which revokes Plaid's access. You can also manage your connections at <a href="https://my.plaid.com" target="_blank" rel="noopener noreferrer">my.plaid.com</a>.</p>
+
+<h2>Encrypted cloud copy</h2>
+<p>With a paid plan you can keep an encrypted copy of a vault in Kepler Cloud, so you can open it on your other computers. Before anything is uploaded, your computer encrypts it with the vault's own key, which our server never has. We store:</p>
+<ul>
+  <li>Encrypted copies of the vault database and its document files. We can't read names, amounts or documents in them.</li>
+  <li>For each copy, its size, when it was uploaded and the name of the computer that uploaded it. We also record which computer is currently editing the vault, so two computers don't change it at once.</li>
+</ul>
+<p>From this we can tell how large your vault is, how many document files it has and their sizes, and when your computers upload. Each computer keeps its own copy of the vault, so it isn't lost if our service is unavailable.</p>
 
 <h2>AI features</h2>
 <p>The AI features are off by default. They send data to Anthropic, our AI provider, only when you use them, and nothing is sent in the background.</p>
@@ -87,6 +97,7 @@
   <li>Kepler accounts require two-step sign-in. Session tokens are stored hashed, and signing out ends a session immediately.</li>
   <li>Kepler is unlocked with your password plus a code from an authenticator app, or with a passkey such as Windows Hello. Connecting a bank requires two-step sign-in and a passkey.</li>
   <li>Backups are encrypted with a passphrase you choose.</li>
+  <li>Uploaded document files and the encrypted cloud copy are encrypted with AES-256-GCM using your vault's key before they leave your computer. A copy that has been changed, or that belongs to a different vault, is refused.</li>
 </ul>
 
 <h2>Data retention and deletion</h2>
@@ -94,6 +105,7 @@
 <ul>
   <li><strong>Disconnecting a bank</strong> (Settings → Bank sync) deletes the access token and any data still waiting on our server, and revokes Plaid's access. History already on your computer stays until you delete it. Deleting your Kepler account disconnects every bank the same way.</li>
   <li><strong>Accounts and transactions</strong> can be deleted from the account's page in Kepler.</li>
+  <li><strong>The encrypted cloud copy</strong> keeps versions from the last 30 days, and always the newest. Settings → Kepler account → Stop keeping this vault in Kepler Cloud deletes every version and document file at once. If your plan ends, the copy is deleted 30 days after its last upload. Deleting your Kepler account deletes it too.</li>
   <li><strong>Your Kepler account</strong> can be deleted in Settings → Kepler account → Delete account. You can cancel the deletion by signing in within 7 days. After that, everything our server holds about you is permanently deleted. Copies in our database backups are removed within 7 days after that. Your vault on your computer isn't affected.</li>
   <li><strong>To remove everything</strong>, delete your Kepler account if you have one, uninstall Kepler, and delete your vault folder and any backups you made.</li>
 </ul>
@@ -106,6 +118,8 @@
   <li><strong>Render</strong> hosts our server and database in the United States.</li>
   <li><strong>Anthropic</strong> provides the AI features, only when you use them.</li>
   <li><strong>Plaid</strong> connects your banks when you ask it to, and exchanges data with our server.</li>
+  <li><strong>Cloudflare</strong> stores the encrypted cloud copies in North America. It receives only encrypted data.</li>
+  <li><strong>Stripe</strong> processes payments for paid plans and sends their receipts.</li>
   <li>An email delivery provider sends account emails such as codes and notices.</li>
 </ul>
 <p>Each provider receives only the information it needs to do its job and handles it under its own terms.</p>
