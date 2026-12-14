@@ -24,7 +24,7 @@
 <main class="doc">
 <p class="label">SECURITY</p>
 <h1>How Kepler keeps your finances private</h1>
-<p class="updated">Last updated December 10, 2026</p>
+<p class="updated">Last updated December 14, 2026</p>
 <p class="lead">Kepler keeps your financial records on your own PC, and our server is designed so it can't read them. This page explains how that works and where its limits are.</p>
 
 <h2>Where your data lives</h2>
@@ -60,7 +60,9 @@
 </ul>
 
 <h2>Bank sync</h2>
-<p>Kepler connects to banks through Plaid. You enter your bank login in Plaid's window, and Kepler never sees it.</p>
+<p>Kepler connects to banks through Plaid, and the connection is read-only. Plaid can see balances, transactions, holdings and loan details, but it can't move money or make payments.</p>
+<p>Many large banks have you sign in on their own website, so neither Plaid nor Kepler sees your password. With other banks you enter your login in Plaid's window, and Kepler never sees it.</p>
+<p>After you sign in, you choose which accounts Kepler keeps up to date. You can remove a connection anytime in Kepler, at your bank, or at <a href="https://my.plaid.com">my.plaid.com</a>, where Plaid lists every app you've connected.</p>
 <p>To sync while your PCs are off, our server keeps the access token Plaid issues for each connection. Tokens are encrypted with a key kept apart from the database, and no part of the server returns them. When new bank data arrives, the server seals it to your vault's own key before storing it, and deletes it once your PC has collected it, or after 30 days.</p>
 <p><strong>If our server were compromised.</strong> Someone who gained full control of our server could use those tokens to download new bank data until we revoked them. They still couldn't read your vault or any bank data already sealed to it. If that ever happened, we would revoke every token with Plaid and notify you.</p>
 
