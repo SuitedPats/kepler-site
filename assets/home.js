@@ -54,6 +54,8 @@ var DCLite = (function () {
   }
   function morph(o, n, top) {
     if (o.nodeType === 3 || o.nodeType === 8) { if (o.data !== n.data) o.data = n.data; return; }
+    // Canvases are drawn by script (their size and pixels): leave them as they are.
+    if (o.nodeName === 'CANVAS') return;
     var i, at;
     if (!top) for (i = o.attributes.length - 1; i >= 0; i--) { at = o.attributes[i].name; if (!n.hasAttribute(at)) o.removeAttribute(at); }
     if (!top) for (i = 0; i < n.attributes.length; i++) { at = n.attributes[i]; if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value); }
