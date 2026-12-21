@@ -24,12 +24,11 @@
 <main class="doc">
 <p class="label">PRIVACY</p>
 <h1>Kepler Privacy Policy</h1>
-<p class="updated">Last updated December 11, 2026</p>
-
+<p class="updated">Last updated December 20, 2026</p>
 <h2>Overview</h2>
 <p>Kepler is a Windows desktop app made by Kepler Software LLC ("Kepler," "we," "us"). This policy explains what information Kepler handles, where it's kept, and who else is involved.</p>
 <p>In short, your financial data is stored on your own computer in an encrypted vault. If you create a Kepler account, our server holds your account details and encryption keys that we're unable to unlock. If you connect a bank, your bank data passes through our server encrypted so that only your copy of Kepler can read it. If you keep an encrypted cloud copy of a vault, it's encrypted on your computer before it's uploaded, and we can't read it. Otherwise, data leaves your computer only when you use the optional AI features or copy a backup somewhere yourself.</p>
-<p>We don't sell, rent or share your data. We don't show ads, and we don't use tracking or analytics.</p>
+<p>We don't sell or rent your data, and nothing is shared unless you choose to, such as with a partner you invite. We don't show ads, and we don't use tracking or analytics.</p>
 
 <h2>Information stored on your computer</h2>
 <p>Everything in Kepler is stored in an encrypted vault on your computer.</p>
@@ -78,12 +77,28 @@
 </ul>
 <p>From this we can tell how large your vault is, how many document files it has and their sizes, and when your computers upload. Each computer keeps its own copy of the vault, so it isn't lost if our service is unavailable.</p>
 
+<h2>Sharing with a partner</h2>
+<p>With the Pro plan you can share one of your business entities with another person, such as a business partner. Nothing is shared unless you invite someone. Your computer makes a separate copy of that entity, encrypts it with a key made for that one share, and uploads it. Only the account you invited can open the key, so our server can't read the copy.</p>
+<ul>
+  <li><strong>What the copy holds.</strong> You choose. Everything includes the entity's accounts, transactions, holdings, loans, budgets, cap table, documents and statements. Statements and documents replaces transactions with monthly totals. Account numbers, bank connection details, tax ID numbers, tax figures, your settings, your Kepler AI chats and your other entities are never included.</li>
+  <li><strong>What our server keeps.</strong> The email address you invited, which account accepted, when, the size of each copy, and partner edits waiting for your computer. Edits are encrypted so that only your vault can open them. We email the person you invite with your email address and the entity's name, which we don't keep.</li>
+  <li><strong>Edits.</strong> If you let them edit and you're both on the Pro plan, their changes reach your vault the next time Kepler is open there. Your vault records who made each change, and you can undo it.</li>
+  <li><strong>Bank data.</strong> Transactions in a shared entity may have come from bank sync. Sharing them is done at your direction, the same as exporting them.</li>
+</ul>
+<p>Either of you can end a share at any time. Our server then deletes the copy, its files and any waiting edits, and their Kepler removes the entity the next time it checks. What they've already seen, copied or exported can't be taken back, so share only with people you trust with that information.</p>
+
 <h2>AI features</h2>
-<p>The AI features are off by default. They send data to Anthropic, our AI provider, only when you use them, and nothing is sent in the background.</p>
+<p>The AI features are off by default. They send data to Anthropic, our AI provider, only when you use them.</p>
 <ul>
   <li><strong>Document reading</strong> sends the document you select (such as a statement, K-1 or operating agreement) so Kepler can fill in a form for you to review.</li>
-  <li><strong>The Assistant</strong> sends your question along with the figures Kepler looks up on your computer to answer it.</li>
+  <li><strong>The Assistant</strong> sends your question along with the figures Kepler looks up on your computer to answer it. It can also send a file you attach. When you ask it to record something, such as a tax extension or a new loan, it proposes the change and nothing in your vault changes until you apply it.</li>
+  <li><strong>The document inbox</strong> sends each file you add to it, one at a time, so Kepler AI can suggest where to file it and which records it describes. Nothing is filed until you apply it.</li>
   <li><strong>"Describe it"</strong> in the forecast sends your description, your entity names and the recurring patterns Kepler found. It doesn't send your transactions.</li>
+</ul>
+<p>Two settings send data without asking each time. Both are off unless you turn them on, and you can turn them off whenever you like.</p>
+<ul>
+  <li><strong>The inbox folder</strong> (on the desktop app) watches a folder you choose. While Kepler is open and unlocked, each supported file saved there is moved into the encrypted document inbox, deleted from the folder, and sent to Kepler AI to be read.</li>
+  <li><strong>Category suggestions after bank sync.</strong> After each sync, transactions that came in without a category are sent to Kepler AI with their name, amount, date and account name. Its suggestions wait in the inbox until you apply them.</li>
 </ul>
 <p><strong>Kepler AI</strong>, included with a Kepler account, routes each request from your computer through our server to Anthropic and back. Our server checks your account and monthly allowance and counts the tokens used. It doesn't store or log the content of requests or responses. If you use your <strong>own Anthropic API key</strong> instead (where Kepler offers it), requests go directly to Anthropic.</p>
 <p>Anthropic processes this data under its commercial terms and <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. Under those terms, Anthropic doesn't use it to train its models. Every request is recorded in the audit log on your computer.</p>
@@ -106,6 +121,7 @@
   <li><strong>Disconnecting a bank</strong> (Settings → Bank sync) deletes the access token and any data still waiting on our server, and revokes Plaid's access. History already on your computer stays until you delete it. Deleting your Kepler account disconnects every bank the same way.</li>
   <li><strong>Accounts and transactions</strong> can be deleted from the account's page in Kepler.</li>
   <li><strong>The encrypted cloud copy</strong> keeps versions from the last 30 days, and always the newest. Settings → Kepler account → Stop keeping this vault in Kepler Cloud deletes every version and document file at once. If your plan ends, the copy is deleted 30 days after its last upload. Deleting your Kepler account deletes it too.</li>
+  <li><strong>A shared entity's copy</strong> is deleted from our server when either of you ends the share, when you stop keeping the vault in Kepler Cloud, or when either account is deleted. If you leave the Pro plan, your shares end 30 days after their last copy. An invite nobody accepts ends after 30 days.</li>
   <li><strong>Your Kepler account</strong> can be deleted in Settings → Kepler account → Delete account. You can cancel the deletion by signing in within 7 days. After that, everything our server holds about you is permanently deleted. Copies in our database backups are removed within 7 days after that. Your vault on your computer isn't affected.</li>
   <li><strong>To remove everything</strong>, delete your Kepler account if you have one, uninstall Kepler, and delete your vault folder and any backups you made.</li>
 </ul>
