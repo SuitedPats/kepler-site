@@ -303,7 +303,7 @@ class Component extends DCLogic {
       { n: '01', t: 'Encrypted twice', b: 'The whole vault is encrypted on disk with AES-256, and account numbers are encrypted a second time.' },
       { n: '02', t: 'A key Windows guards', b: 'Your vault’s key is locked in Windows’ own protected storage, tied to your Windows sign-in.' },
       { n: '03', t: 'Two-step where it counts', b: 'Your Kepler account requires two-step sign-in, and connecting a bank also asks for a passkey such as Windows Hello.' },
-      { n: '04', t: 'No ads, no tracking, nothing sold', b: 'Kepler doesn’t sell, rent or share your data, show ads, or use tracking or analytics, in the app or on this site.' }
+      { n: '04', t: 'No ads, no tracking, nothing sold', b: 'Kepler doesn’t sell or rent your data, and nothing is shared unless you choose to. No ads, tracking or analytics, in the app or on this site.' }
     ];
 
     const box = (label, t, tag, b, mine) => ({ isBox: true, label, t, tag, b, border: mine ? CR : '#2a2a2a', labelC: mine ? CR : '#9a9a9a', tagBg: tag.indexOf('STORED') >= 0 || tag.indexOf('NOT') >= 0 || tag.indexOf('SEALED') >= 0 || tag.indexOf('ENCRYPTED') >= 0 ? BL : CR });
